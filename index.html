@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4e79">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="単語クイズ">
+<meta name="format-detection" content="telephone=no">
+<title>単語クイズ</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="bar"><h1>単語クイズ <small>英語 ⇒ 日本語</small></h1></header>
+
+<main>
+  <!-- ホーム -->
+  <section id="home" class="screen">
+    <div class="card" id="bookCard">
+      <div id="noBook">
+        <p>まず単語帳（E_to_J.xlsx）を読み込んでください。<br>「ファイル」アプリから Google Drive の単語帳を選べます。</p>
+      </div>
+      <div id="bookInfo" hidden>
+        <div class="row"><span>単語帳</span><b id="bkName"></b></div>
+        <div class="row"><span>単語数</span><b id="bkCount"></b></div>
+        <div class="row"><span>出題対象（状態&gt;0）</span><b id="bkActive"></b></div>
+        <div class="row"><span>未出題（出題対象のうち）</span><b id="bkUnasked"></b></div>
+        <div class="row"><span>学習度</span><b id="bkLearn"></b></div>
+        <div class="row"><span>読み込み日時</span><b id="bkDate"></b></div>
+        <p id="dirtyNote" class="warn" hidden>未書き出しの学習結果があります。終わったら「Excelを書き出す」で Drive に保存してください。</p>
+      </div>
+    </div>
+
+    <div class="card" id="startCard" hidden>
+      <label for="nInput">何回学習しますか？</label>
+      <div class="presets">
+        <button type="button" class="chip" data-n="10">10</button>
+        <button type="button" class="chip" data-n="20">20</button>
+        <button type="button" class="chip" data-n="30">30</button>
+        <input id="nInput" type="number" inputmode="numeric" min="1" max="999" value="10">
+      </div>
+      <button id="startBtn" class="primary big">出題開始</button>
+      <button id="resumeBtn" class="secondary big" hidden>途中から再開</button>
+    </div>
+
+    <div class="card">
+      <label class="filebtn secondary">単語帳を読み込む（.xlsx）
+        <input id="fileInput" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+      </label>
+      <button id="exportBtn" class="primary" hidden>Excelを書き出す（Driveに保存）</button>
+      <p class="hint">書き出したファイルは「ファイルに保存」→ Google Drive の English フォルダに E_to_J.xlsx として保存（置き換え）してください。</p>
+    </div>
+
+    <div class="card" id="historyCard" hidden>
+      <h2>学習履歴</h2>
+      <ul id="historyList"></ul>
+    </div>
+  </section>
+
+  <!-- 出題 -->
+  <section id="quiz" class="screen" hidden>
+    <div class="progress"><span id="qNum"></span><span>学習度 <b id="qLearn"></b></span></div>
+    <div class="card qcard">
+      <div id="qWord" class="word" lang="en"></div>
+      <form id="answerForm" autocomplete="off">
+        <input id="answerInput" type="text" lang="ja" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="日本語で答える">
+        <div class="btns">
+          <button type="submit" id="judgeBtn" class="primary">判定</button>
+          <button type="button" id="dunnoBtn" class="secondary">わからない</button>
+        </div>
+      </form>
+      <div id="feedback" hidden>
+        <div id="fbMark" class="mark"></div>
+        <div id="fbAnswer" class="answer"></div>
+        <div id="fbStatus" class="status"></div>
+        <div class="btns">
+          <button type="button" id="nextBtn" class="primary">次へ</button>
+          <button type="button" id="overrideBtn" class="ghost" hidden>正解にする</button>
+        </div>
+      </div>
+    </div>
+    <button id="quitBtn" class="ghost small">中断してホームへ</button>
+  </section>
+
+  <!-- 結果 -->
+  <section id="result" class="screen" hidden>
+    <div class="card">
+      <h2>結果</h2>
+      <div class="score" id="rScore"></div>
+      <div class="row"><span>学習度</span><b id="rLearn"></b></div>
+      <p id="rAllDone" class="ok" hidden>全単語の状態値が0になりました。</p>
+    </div>
+    <div class="card">
+      <ol id="rList" class="rlist"></ol>
+    </div>
+    <button id="rExportBtn" class="primary big">Excelを書き出す（Driveに保存）</button>
+    <button id="rHomeBtn" class="secondary big">ホームへ</button>
+  </section>
+</main>
+
+<div id="toast" hidden></div>
+
+<script src="./vendor/xlsx.full.min.js"></script>
+<script src="./vendor/jszip.min.js"></script>
+<script src="./core.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
