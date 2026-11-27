@@ -1,5 +1,5 @@
 /* オフライン用サービスワーカー。ファイルを更新したら VERSION を上げる */
-const VERSION = 'wq-v1';
+const VERSION = 'wq-v2';
 const ASSETS = [
   './', './index.html', './style.css', './app.js', './core.js', './manifest.json',
   './vendor/xlsx.full.min.js', './vendor/jszip.min.js',

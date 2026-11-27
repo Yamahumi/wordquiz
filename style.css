@@ -41,3 +41,4 @@ button:disabled{opacity:.5}
 #historyList{list-style:none;margin:0;padding:0;font-size:14px}#historyList li{padding:6px 0;border-bottom:1px solid #eef0f3}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;max-width:90%;z-index:9}
 [hidden]{display:none !important}
+.movednote{background:#fff8e1;color:#5c4400;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:14px;line-height:1.5}.movednote a{color:var(--c);font-weight:700;margin-left:4px}.movednote small{color:#7a6420}
